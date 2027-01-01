@@ -12,6 +12,7 @@ TurboWarp 紙芝居の作品リポジトリが共通で使う、生成と公開�
 | --- | --- |
 | `/app-dependency` | 作品の `app-release.json` を検証して読み、基準 SB3 の置き場所を決める |
 | `/app-release` | 公開済みの App を選び、`app-release.json` と基準 SB3 を更新・照合する |
+| `/app-checkout` | App の checkout が、作品の固定した commit と同じで、変更もないことを確かめる |
 | `/story-config` | `sample.config.json` と記録ファイルの型。作品の設定に App の版を合わせて読む |
 | `/build-packaged-web` | SB3 から1ファイルの Web 版を作り、2回の生成が一致することを確かめる |
 | `/patch-packager-scratch-render` | Packager の HTML に、読み取り用 Canvas の修正を当てる |
@@ -21,6 +22,11 @@ TurboWarp 紙芝居の作品リポジトリが共通で使う、生成と公開�
 | `/story-artifact-records` | 作品の記録から、生成済み SB3 の一覧を読む |
 | `/publication-format`、`/pack-work-publication` | 公開物を、全ファイルの記録つきの ZIP にまとめる |
 | `/fetch-pinned-files` | ハッシュで固定した入力を取得する |
+| `/stage-layout` | エディターの「きれいにする」で決めた Stage の配置を記録し、作り直した SB3 へ適用する |
+| `/block-editor` | SB3 を TurboWarp Plus エディターで開き、埋め込まれた拡張だけを許可する |
+| `/block-project-extensions` | SB3 に埋め込まれた拡張を、ハッシュを確かめて読む |
+| `/editor-button` | 作品をエディターで開くボタンを作る |
+| `/scratch-project`、`/dsl4-story` | SB3 の `project.json` と、台本・記録ファイルの型 |
 | `/work-repository` | 作品の `package.json` の `kamishibaiWork` から、公開ファイルを置くリポジトリ名を読む |
 | `/sb3-assets` | `sb3-assets.json` に記録した SB3 を取得・照合し、GitHub Release へ公開する |
 | `/previous-pages`、`/release-previous-pages` | 公開を終えた版を ZIP にして記録し、GitHub Release へ公開する |
@@ -60,6 +66,23 @@ kamishibai-work-tools pack-publication my-work stories/my-work dist/stories/my-w
 ```
 
 `app-release` は `app-release.json` を書き換え、作品が使う App の版を変えます。
+
+### Stage の配置を記録する
+
+```ts
+import {layOutStageScripts, stageLayoutPath} from '@kubohiroya/turbowarp-kamishibai-work-tools/stage-layout';
+
+const arranged = await layOutStageScripts(sb3, {
+  layoutPath: stageLayoutPath(storyDirectory, 'my-work-4.0.sb3'),
+  writeLock,
+  arrange: arrangeSb3,
+  placeScripts: (blocks, sizeOf, positionOf) => placeSettingsHats(blocks, sizeOf, positionOf),
+});
+```
+
+`writeLock` が `true` のときだけエディターを開いて測り、結果を `*.stage-layout.json` に書きます。それ以外は記録を適用するだけで、ブラウザーは要りません。どの台本を隣に並べるかは App の規則なので、`placeScripts` で渡します。省くと、エディターが決めた位置のままです。
+
+`/stage-layout` と `/block-editor` は `playwright` と `@kubohiroya/turbowarp-sb3-save-format` を使います。どちらも作品が導入します。
 
 ### Web 版を作る
 

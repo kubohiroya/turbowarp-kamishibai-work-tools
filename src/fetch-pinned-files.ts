@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdir, readFile, rename, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
+import {appBaseRelativePath, readAppRelease} from './app-dependency.ts';
 import {assertFileDigest, assertRelativePath, fileDigest, type PublishedFile} from './publication-format.ts';
 
 export interface PinnedInput extends PublishedFile {
@@ -37,4 +38,21 @@ export async function fetchPinnedFiles(root: string, files: PinnedInput[]): Prom
       await rm(staging, {force: true});
     }
   }));
+}
+
+/** Download the files recorded in `sb3-assets.json` and the base SB3 of the pinned App. */
+export async function fetchAppAndReleaseInputs(root: string): Promise<number> {
+  const [{files}, app] = await Promise.all([
+    readFile(path.join(root, 'sb3-assets.json'), 'utf8')
+      .then((data) => JSON.parse(data) as {files: PinnedInput[]}),
+    readAppRelease(root),
+  ]);
+  const inputs = [...files, {
+    path: appBaseRelativePath(app.version),
+    url: app.artifact.url,
+    size: app.artifact.size,
+    sha256: app.artifact.sha256,
+  }];
+  await fetchPinnedFiles(root, inputs);
+  return inputs.length;
 }
