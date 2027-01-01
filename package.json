@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-kamishibai-work-tools",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared build and publication tools for the repositories of TurboWarp Kamishibai works.",
   "author": {
     "name": "Hiroya Kubo",
@@ -19,6 +19,50 @@
     "url": "https://github.com/kubohiroya/turbowarp-kamishibai-work-tools/issues"
   },
   "exports": {
+    "./app-dependency": {
+      "types": "./dist/app-dependency.d.ts",
+      "import": "./dist/app-dependency.js"
+    },
+    "./app-release": {
+      "types": "./dist/app-release.d.ts",
+      "import": "./dist/app-release.js"
+    },
+    "./artifact-freshness": {
+      "types": "./dist/artifact-freshness.d.ts",
+      "import": "./dist/artifact-freshness.js"
+    },
+    "./build-packaged-web": {
+      "types": "./dist/build-packaged-web.d.ts",
+      "import": "./dist/build-packaged-web.js"
+    },
+    "./fetch-pinned-files": {
+      "types": "./dist/fetch-pinned-files.d.ts",
+      "import": "./dist/fetch-pinned-files.js"
+    },
+    "./pack-work-publication": {
+      "types": "./dist/pack-work-publication.d.ts",
+      "import": "./dist/pack-work-publication.js"
+    },
+    "./patch-packager-scratch-render": {
+      "types": "./dist/patch-packager-scratch-render.d.ts",
+      "import": "./dist/patch-packager-scratch-render.js"
+    },
+    "./publication-format": {
+      "types": "./dist/publication-format.d.ts",
+      "import": "./dist/publication-format.js"
+    },
+    "./same-bytes": {
+      "types": "./dist/same-bytes.d.ts",
+      "import": "./dist/same-bytes.js"
+    },
+    "./story-artifact-records": {
+      "types": "./dist/story-artifact-records.d.ts",
+      "import": "./dist/story-artifact-records.js"
+    },
+    "./story-config": {
+      "types": "./dist/story-config.d.ts",
+      "import": "./dist/story-config.js"
+    },
     "./turbowarp-extensions": {
       "types": "./dist/turbowarp-extensions.d.ts",
       "import": "./dist/turbowarp-extensions.js"
@@ -27,6 +71,7 @@
       "types": "./dist/works-catalog.d.ts",
       "import": "./dist/works-catalog.js"
     },
+    "./svg-render-cache": "./svg-render-cache/src/index.mjs",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -34,6 +79,8 @@
   },
   "files": [
     "dist/",
+    "svg-render-cache/src/",
+    "svg-render-cache/README.md",
     "README.md",
     "README.ja.md",
     "CHANGELOG.md",
@@ -49,15 +96,21 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --dir tests && node --test \"svg-render-cache/test/*.test.mjs\"",
     "build": "tsc --project tsconfig.build.json",
     "pack:check": "pnpm pack --dry-run",
     "release:check": "npm publish --dry-run --access public",
     "check": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run pack:check"
   },
+  "peerDependencies": {
+    "@turbowarp/packager": "3.13.0",
+    "fflate": "^0.8.3"
+  },
   "devDependencies": {
     "@turbowarp/packager": "3.13.0",
     "@types/node": "26.6.11",
+    "fflate": "0.8.3",
+    "playwright": "1.65.1",
     "typescript": "6.0.3",
     "vite": "8.4.0",
     "vitest": "5.1.2"

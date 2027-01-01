@@ -10,6 +10,17 @@ Each work keeps its own settings, scripts, assets, and pinned Kamishibai App ver
 
 | Entry point | Purpose |
 | --- | --- |
+| `/app-dependency` | Reads and validates the work's `app-release.json`, and names where the base SB3 is kept |
+| `/app-release` | Selects a published App, and updates or compares `app-release.json` and the base SB3 |
+| `/story-config` | Types of `sample.config.json` and the lock files; reads a story's settings with the pinned App |
+| `/build-packaged-web` | Builds the single-file Web player from an SB3, and checks that two runs agree |
+| `/patch-packager-scratch-render` | Applies the readback canvas fix to the Packager's HTML |
+| `/svg-render-cache` | Limits the SVG cache that grows during a long performance ([details, Japanese](svg-render-cache/README.md)) |
+| `/artifact-freshness` | Decides whether an artifact that differs from its lock fails, or is only reported during development |
+| `/same-bytes` | Compares large files by size and digest |
+| `/story-artifact-records` | Lists the built SB3 files recorded in the work's locks |
+| `/publication-format`, `/pack-work-publication` | Packs a built work into a ZIP with a record of every file |
+| `/fetch-pinned-files` | Downloads inputs pinned by digest |
 | `/turbowarp-extensions` | Reads `extensions.turbowarp.org` extensions from copies pinned in the work, and turns them into the data URLs the Packager would produce |
 | `/works-catalog` | Types and validation of works-catalog entries |
 
@@ -33,6 +44,37 @@ kamishibai-work-tools extensions --update
 
 The default location is `resources/turbowarp-extensions`; change it with `--directory`.
 
+Check or follow the published App, and pack a publication, from the same place:
+
+```bash
+kamishibai-work-tools app-release --check
+kamishibai-work-tools app-release
+kamishibai-work-tools pack-publication my-work stories/my-work dist/stories/my-work .tmp/publication
+```
+
+`app-release` rewrites `app-release.json`, which changes the App version the work uses.
+
+### Building the Web player
+
+```ts
+import {buildPackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
+
+await buildPackagedWeb({
+  inputSb3Path,
+  outputSampleDirectory,
+  vendoredExtensionsDirectory: path.join(projectRoot, 'resources/turbowarp-extensions'),
+  rawWebConfig: config.web,
+});
+```
+
+Differences between works are options, all off by default:
+
+| Option | Effect |
+| --- | --- |
+| `enableSvgRenderCache` | Adds the SVG cache limit to the Web player |
+| `runtimeSource` | Gives the Packager extension JavaScript that the SB3 does not hold |
+| `rawWebConfig.packager.options.customCss` | Adds CSS to the Web player |
+
 ## Scope
 
 - **In scope**: everything after an SB3 is built, such as Web packaging, publication pages, archives of past editions, and records of published files.
@@ -42,7 +84,7 @@ This package does not import the App's internal files.
 
 ## Supported Packager
 
-The data URLs match `@turbowarp/packager` 3.13.0. A test checks that the installed Packager still wraps extensions the same way.
+Only `@turbowarp/packager` 3.13.0 is supported. The work installs `@turbowarp/packager` and `fflate`, and this package uses those copies. The data URLs and the rendering fix match this version; tests check both against the installed Packager.
 
 ## Development
 
