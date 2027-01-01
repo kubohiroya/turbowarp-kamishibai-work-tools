@@ -33,6 +33,13 @@ kamishibai-work-tools extensions --update
 
 既定の場所は `resources/turbowarp-extensions` です。`--directory` で変えられます。
 
+## 置くもの、置かないもの
+
+- **置く**: できあがった SB3 から先の処理。Web 版の生成、公開ページ、過去の版の保存、公開物の記録と照合。
+- **置かない**: 紙芝居のブロックや台本の構造を知る必要がある処理。変換、配置、検査は [turbowarp-kamishibai-app](https://github.com/kubohiroya/turbowarp-kamishibai-app) が持つ。作品は、固定した版の App の処理を使う。
+
+このパッケージは App の内部ファイルを読み込みません。
+
 ## 対応する Packager
 
 data URL の形は `@turbowarp/packager` 3.13.0 に合わせています。Packager を上げると、テストが包み方の一致を確かめます。

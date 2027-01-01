@@ -33,6 +33,13 @@ kamishibai-work-tools extensions --update
 
 The default location is `resources/turbowarp-extensions`; change it with `--directory`.
 
+## Scope
+
+- **In scope**: everything after an SB3 is built, such as Web packaging, publication pages, archives of past editions, and records of published files.
+- **Out of scope**: anything that must know the structure of Kamishibai blocks or scripts. Converting, arranging, and checking them belongs to [turbowarp-kamishibai-app](https://github.com/kubohiroya/turbowarp-kamishibai-app), so a work uses the rules of the App version it pins.
+
+This package does not import the App's internal files.
+
 ## Supported Packager
 
 The data URLs match `@turbowarp/packager` 3.13.0. A test checks that the installed Packager still wraps extensions the same way.
