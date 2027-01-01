@@ -1,0 +1,71 @@
+{
+  "name": "@kubohiroya/turbowarp-kamishibai-work-tools",
+  "version": "0.1.0",
+  "description": "Shared build and publication tools for the repositories of TurboWarp Kamishibai works.",
+  "author": {
+    "name": "Hiroya Kubo",
+    "email": "hiroya@cuc.ac.jp",
+    "url": "https://github.com/kubohiroya"
+  },
+  "license": "MPL-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "homepage": "https://github.com/kubohiroya/turbowarp-kamishibai-work-tools#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kubohiroya/turbowarp-kamishibai-work-tools.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kubohiroya/turbowarp-kamishibai-work-tools/issues"
+  },
+  "exports": {
+    "./turbowarp-extensions": {
+      "types": "./dist/turbowarp-extensions.d.ts",
+      "import": "./dist/turbowarp-extensions.js"
+    },
+    "./works-catalog": {
+      "types": "./dist/works-catalog.d.ts",
+      "import": "./dist/works-catalog.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "kamishibai-work-tools": "./dist/bin.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "README.ja.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "packageManager": "pnpm@11.28.8",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --project tsconfig.build.json",
+    "pack:check": "pnpm pack --dry-run",
+    "release:check": "npm publish --dry-run --access public",
+    "check": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run pack:check"
+  },
+  "devDependencies": {
+    "@turbowarp/packager": "3.13.0",
+    "@types/node": "26.6.11",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "turbowarp",
+    "scratch",
+    "sb3",
+    "kamishibai"
+  ]
+}
