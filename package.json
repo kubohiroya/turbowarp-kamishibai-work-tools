@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-kamishibai-work-tools",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Shared build and publication tools for the repositories of TurboWarp Kamishibai works.",
   "author": {
     "name": "Hiroya Kubo",
@@ -19,6 +19,10 @@
     "url": "https://github.com/kubohiroya/turbowarp-kamishibai-work-tools/issues"
   },
   "exports": {
+    "./app-checkout": {
+      "types": "./dist/app-checkout.d.ts",
+      "import": "./dist/app-checkout.js"
+    },
     "./app-dependency": {
       "types": "./dist/app-dependency.d.ts",
       "import": "./dist/app-dependency.js"
@@ -31,13 +35,29 @@
       "types": "./dist/artifact-freshness.d.ts",
       "import": "./dist/artifact-freshness.js"
     },
+    "./block-editor": {
+      "types": "./dist/block-editor.d.ts",
+      "import": "./dist/block-editor.js"
+    },
+    "./block-project-extensions": {
+      "types": "./dist/block-project-extensions.d.ts",
+      "import": "./dist/block-project-extensions.js"
+    },
     "./build-packaged-web": {
       "types": "./dist/build-packaged-web.d.ts",
       "import": "./dist/build-packaged-web.js"
     },
+    "./dsl4-story": {
+      "types": "./dist/dsl4-story.d.ts",
+      "import": "./dist/dsl4-story.js"
+    },
     "./edition-pages": {
       "types": "./dist/edition-pages.d.ts",
       "import": "./dist/edition-pages.js"
+    },
+    "./editor-button": {
+      "types": "./dist/editor-button.d.ts",
+      "import": "./dist/editor-button.js"
     },
     "./fetch-pinned-files": {
       "types": "./dist/fetch-pinned-files.d.ts",
@@ -78,6 +98,14 @@
     "./sb3-assets": {
       "types": "./dist/sb3-assets.d.ts",
       "import": "./dist/sb3-assets.js"
+    },
+    "./scratch-project": {
+      "types": "./dist/scratch-project.d.ts",
+      "import": "./dist/scratch-project.js"
+    },
+    "./stage-layout": {
+      "types": "./dist/stage-layout.d.ts",
+      "import": "./dist/stage-layout.js"
     },
     "./story-artifact-records": {
       "types": "./dist/story-artifact-records.d.ts",
@@ -135,10 +163,21 @@
     "check": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run pack:check"
   },
   "peerDependencies": {
+    "@kubohiroya/turbowarp-sb3-save-format": "0.8.6",
     "@turbowarp/packager": "3.13.0",
-    "fflate": "^0.8.3"
+    "fflate": "^0.8.3",
+    "playwright": "^1.65.1"
+  },
+  "peerDependenciesMeta": {
+    "@kubohiroya/turbowarp-sb3-save-format": {
+      "optional": true
+    },
+    "playwright": {
+      "optional": true
+    }
   },
   "devDependencies": {
+    "@kubohiroya/turbowarp-sb3-save-format": "0.8.6",
     "@turbowarp/packager": "3.13.0",
     "@types/node": "26.6.11",
     "fflate": "0.8.3",

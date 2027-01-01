@@ -12,6 +12,7 @@ Each work keeps its own settings, scripts, assets, and pinned Kamishibai App ver
 | --- | --- |
 | `/app-dependency` | Reads and validates the work's `app-release.json`, and names where the base SB3 is kept |
 | `/app-release` | Selects a published App, and updates or compares `app-release.json` and the base SB3 |
+| `/app-checkout` | Accepts an App checkout only if it is the commit the work pins, with no changes |
 | `/story-config` | Types of `sample.config.json` and the lock files; reads a story's settings with the pinned App |
 | `/build-packaged-web` | Builds the single-file Web player from an SB3, and checks that two runs agree |
 | `/patch-packager-scratch-render` | Applies the readback canvas fix to the Packager's HTML |
@@ -21,6 +22,11 @@ Each work keeps its own settings, scripts, assets, and pinned Kamishibai App ver
 | `/story-artifact-records` | Lists the built SB3 files recorded in the work's locks |
 | `/publication-format`, `/pack-work-publication` | Packs a built work into a ZIP with a record of every file |
 | `/fetch-pinned-files` | Downloads inputs pinned by digest |
+| `/stage-layout` | Records the Stage layout chosen by the editor's "Clean up Blocks", and applies it to rebuilt SB3 files |
+| `/block-editor` | Opens an SB3 in the TurboWarp Plus editor, allowing only the extensions embedded in it |
+| `/block-project-extensions` | Reads the extensions embedded in an SB3 after checking their digests |
+| `/editor-button` | Renders the button that opens a work in the editor |
+| `/scratch-project`, `/dsl4-story` | Types of an SB3's `project.json`, and of scripts and their lock files |
 | `/work-repository` | Reads `kamishibaiWork` in the work's `package.json`: the repository that holds its released files |
 | `/sb3-assets` | Downloads and verifies the SB3 files recorded in `sb3-assets.json`, and publishes them as GitHub Releases |
 | `/previous-pages`, `/release-previous-pages` | Packs, records and publishes the ZIP of each retired edition |
@@ -60,6 +66,23 @@ kamishibai-work-tools pack-publication my-work stories/my-work dist/stories/my-w
 ```
 
 `app-release` rewrites `app-release.json`, which changes the App version the work uses.
+
+### Recording the Stage layout
+
+```ts
+import {layOutStageScripts, stageLayoutPath} from '@kubohiroya/turbowarp-kamishibai-work-tools/stage-layout';
+
+const arranged = await layOutStageScripts(sb3, {
+  layoutPath: stageLayoutPath(storyDirectory, 'my-work-4.0.sb3'),
+  writeLock,
+  arrange: arrangeSb3,
+  placeScripts: (blocks, sizeOf, positionOf) => placeSettingsHats(blocks, sizeOf, positionOf),
+});
+```
+
+Only `writeLock: true` opens the editor, measures, and writes `*.stage-layout.json`. Otherwise the recorded layout is applied without a browser. Which scripts belong side by side is the App's rule, so pass it as `placeScripts`; without it, scripts stay where the editor put them.
+
+`/stage-layout` and `/block-editor` use `playwright` and `@kubohiroya/turbowarp-sb3-save-format`, which the work installs.
 
 ### Building the Web player
 
