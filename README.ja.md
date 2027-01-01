@@ -21,6 +21,13 @@ TurboWarp 紙芝居の作品リポジトリが共通で使う、生成と公開�
 | `/story-artifact-records` | 作品の記録から、生成済み SB3 の一覧を読む |
 | `/publication-format`、`/pack-work-publication` | 公開物を、全ファイルの記録つきの ZIP にまとめる |
 | `/fetch-pinned-files` | ハッシュで固定した入力を取得する |
+| `/work-repository` | 作品の `package.json` の `kamishibaiWork` から、公開ファイルを置くリポジトリ名を読む |
+| `/sb3-assets` | `sb3-assets.json` に記録した SB3 を取得・照合し、GitHub Release へ公開する |
+| `/previous-pages`、`/release-previous-pages` | 公開を終えた版を ZIP にして記録し、GitHub Release へ公開する |
+| `/retain-pages` | URL を残す過去の版を、保存用ブランチから照合して公開ページへ写す |
+| `/edition-pages` | 版ごとの案内ページ、メタデータ、過去の版の一覧を作る |
+| `/latest-pages` | 版が変わっても URL が変わらない `latest/` を作り、記録と照合する |
+| `/thumbnail-gallery` | 場面画像を、撮影に使った入力と照合して公開する |
 | `/turbowarp-extensions` | `extensions.turbowarp.org` の拡張を、作品に固定した複製から読み、Packager と同じ形の data URL にする |
 | `/works-catalog` | 作品カタログ項目の型と検証 |
 
@@ -74,6 +81,32 @@ await buildPackagedWeb({
 | `enableSvgRenderCache` | SVG のキャッシュを抑える処理を Web 版へ組み込む |
 | `runtimeSource` | SB3 に含まれない拡張の JavaScript を、Packager にだけ渡す |
 | `rawWebConfig.packager.options.customCss` | Web 版へ CSS を加える |
+
+### 公開ページと公開ファイル
+
+公開ファイルを置くリポジトリは、作品の `package.json` に書きます。
+
+```json
+{
+  "kamishibaiWork": {
+    "repository": "owner/work",
+    "acceptedSb3Repositories": ["owner/former-repository"]
+  }
+}
+```
+
+`acceptedSb3Repositories` は、移転前に公開した SB3 の URL も認めるときだけ使います。
+
+```bash
+kamishibai-work-tools sb3-assets fetch
+kamishibai-work-tools sb3-assets status
+kamishibai-work-tools previous-pages status
+kamishibai-work-tools previous-pages check
+```
+
+`sb3-assets publish`、`previous-pages publish`、`previous-pages release` は、GitHub Release を作ります。`previous-pages record` は、ZIP の記録だけを `site/previous-pages.json` に書きます。
+
+`publishEditionPages` は、作品サイトのヘッダーを `renderHeader` で、favicon などを `headHtml` で受け取ります。ヘッダーを渡さないと、作品集へのリンクだけを置きます。
 
 ## 置くもの、置かないもの
 

@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-kamishibai-work-tools",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared build and publication tools for the repositories of TurboWarp Kamishibai works.",
   "author": {
     "name": "Hiroya Kubo",
@@ -35,9 +35,17 @@
       "types": "./dist/build-packaged-web.d.ts",
       "import": "./dist/build-packaged-web.js"
     },
+    "./edition-pages": {
+      "types": "./dist/edition-pages.d.ts",
+      "import": "./dist/edition-pages.js"
+    },
     "./fetch-pinned-files": {
       "types": "./dist/fetch-pinned-files.d.ts",
       "import": "./dist/fetch-pinned-files.js"
+    },
+    "./latest-pages": {
+      "types": "./dist/latest-pages.d.ts",
+      "import": "./dist/latest-pages.js"
     },
     "./pack-work-publication": {
       "types": "./dist/pack-work-publication.d.ts",
@@ -47,13 +55,29 @@
       "types": "./dist/patch-packager-scratch-render.d.ts",
       "import": "./dist/patch-packager-scratch-render.js"
     },
+    "./previous-pages": {
+      "types": "./dist/previous-pages.d.ts",
+      "import": "./dist/previous-pages.js"
+    },
     "./publication-format": {
       "types": "./dist/publication-format.d.ts",
       "import": "./dist/publication-format.js"
     },
+    "./release-previous-pages": {
+      "types": "./dist/release-previous-pages.d.ts",
+      "import": "./dist/release-previous-pages.js"
+    },
+    "./retain-pages": {
+      "types": "./dist/retain-pages.d.ts",
+      "import": "./dist/retain-pages.js"
+    },
     "./same-bytes": {
       "types": "./dist/same-bytes.d.ts",
       "import": "./dist/same-bytes.js"
+    },
+    "./sb3-assets": {
+      "types": "./dist/sb3-assets.d.ts",
+      "import": "./dist/sb3-assets.js"
     },
     "./story-artifact-records": {
       "types": "./dist/story-artifact-records.d.ts",
@@ -63,9 +87,17 @@
       "types": "./dist/story-config.d.ts",
       "import": "./dist/story-config.js"
     },
+    "./thumbnail-gallery": {
+      "types": "./dist/thumbnail-gallery.d.ts",
+      "import": "./dist/thumbnail-gallery.js"
+    },
     "./turbowarp-extensions": {
       "types": "./dist/turbowarp-extensions.d.ts",
       "import": "./dist/turbowarp-extensions.js"
+    },
+    "./work-repository": {
+      "types": "./dist/work-repository.d.ts",
+      "import": "./dist/work-repository.js"
     },
     "./works-catalog": {
       "types": "./dist/works-catalog.d.ts",

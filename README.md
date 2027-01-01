@@ -21,6 +21,13 @@ Each work keeps its own settings, scripts, assets, and pinned Kamishibai App ver
 | `/story-artifact-records` | Lists the built SB3 files recorded in the work's locks |
 | `/publication-format`, `/pack-work-publication` | Packs a built work into a ZIP with a record of every file |
 | `/fetch-pinned-files` | Downloads inputs pinned by digest |
+| `/work-repository` | Reads `kamishibaiWork` in the work's `package.json`: the repository that holds its released files |
+| `/sb3-assets` | Downloads and verifies the SB3 files recorded in `sb3-assets.json`, and publishes them as GitHub Releases |
+| `/previous-pages`, `/release-previous-pages` | Packs, records and publishes the ZIP of each retired edition |
+| `/retain-pages` | Copies the editions whose URLs stay online from their verified snapshot branches |
+| `/edition-pages` | Writes the page and metadata of each edition, and the list of previous ones |
+| `/latest-pages` | Publishes `latest/`, whose URL does not change between editions, and checks it against its records |
+| `/thumbnail-gallery` | Publishes the scene images after checking the inputs they were captured from |
 | `/turbowarp-extensions` | Reads `extensions.turbowarp.org` extensions from copies pinned in the work, and turns them into the data URLs the Packager would produce |
 | `/works-catalog` | Types and validation of works-catalog entries |
 
@@ -74,6 +81,32 @@ Differences between works are options, all off by default:
 | `enableSvgRenderCache` | Adds the SVG cache limit to the Web player |
 | `runtimeSource` | Gives the Packager extension JavaScript that the SB3 does not hold |
 | `rawWebConfig.packager.options.customCss` | Adds CSS to the Web player |
+
+### Pages and released files
+
+The work's `package.json` names the repository that holds its released files:
+
+```json
+{
+  "kamishibaiWork": {
+    "repository": "owner/work",
+    "acceptedSb3Repositories": ["owner/former-repository"]
+  }
+}
+```
+
+Use `acceptedSb3Repositories` only to accept the URLs of SB3 files published before a move.
+
+```bash
+kamishibai-work-tools sb3-assets fetch
+kamishibai-work-tools sb3-assets status
+kamishibai-work-tools previous-pages status
+kamishibai-work-tools previous-pages check
+```
+
+`sb3-assets publish`, `previous-pages publish` and `previous-pages release` create GitHub Releases. `previous-pages record` only writes the ZIP's record to `site/previous-pages.json`.
+
+`publishEditionPages` takes the site header as `renderHeader`, and a favicon or other head elements as `headHtml`. Without a header it only links to the works collection.
 
 ## Scope
 
