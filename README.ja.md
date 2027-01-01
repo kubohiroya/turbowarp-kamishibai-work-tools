@@ -10,6 +10,17 @@ TurboWarp 紙芝居の作品リポジトリが共通で使う、生成と公開�
 
 | 入口 | 役割 |
 | --- | --- |
+| `/app-dependency` | 作品の `app-release.json` を検証して読み、基準 SB3 の置き場所を決める |
+| `/app-release` | 公開済みの App を選び、`app-release.json` と基準 SB3 を更新・照合する |
+| `/story-config` | `sample.config.json` と記録ファイルの型。作品の設定に App の版を合わせて読む |
+| `/build-packaged-web` | SB3 から1ファイルの Web 版を作り、2回の生成が一致することを確かめる |
+| `/patch-packager-scratch-render` | Packager の HTML に、読み取り用 Canvas の修正を当てる |
+| `/svg-render-cache` | 長い上映で増える SVG のキャッシュを抑える（[説明](svg-render-cache/README.md)） |
+| `/artifact-freshness` | 生成物が記録と違うときに止めるか、開発時だけ報告にするかを決める |
+| `/same-bytes` | 大きなファイルの一致を、サイズとハッシュで確かめる |
+| `/story-artifact-records` | 作品の記録から、生成済み SB3 の一覧を読む |
+| `/publication-format`、`/pack-work-publication` | 公開物を、全ファイルの記録つきの ZIP にまとめる |
+| `/fetch-pinned-files` | ハッシュで固定した入力を取得する |
 | `/turbowarp-extensions` | `extensions.turbowarp.org` の拡張を、作品に固定した複製から読み、Packager と同じ形の data URL にする |
 | `/works-catalog` | 作品カタログ項目の型と検証 |
 
@@ -33,6 +44,37 @@ kamishibai-work-tools extensions --update
 
 既定の場所は `resources/turbowarp-extensions` です。`--directory` で変えられます。
 
+App の公開版の確認と更新、公開物の ZIP 化も、作品リポジトリの直下で行います。
+
+```bash
+kamishibai-work-tools app-release --check
+kamishibai-work-tools app-release
+kamishibai-work-tools pack-publication my-work stories/my-work dist/stories/my-work .tmp/publication
+```
+
+`app-release` は `app-release.json` を書き換え、作品が使う App の版を変えます。
+
+### Web 版を作る
+
+```ts
+import {buildPackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
+
+await buildPackagedWeb({
+  inputSb3Path,
+  outputSampleDirectory,
+  vendoredExtensionsDirectory: path.join(projectRoot, 'resources/turbowarp-extensions'),
+  rawWebConfig: config.web,
+});
+```
+
+作品ごとの違いは、次の指定で表します。どれも既定では使いません。
+
+| 指定 | 内容 |
+| --- | --- |
+| `enableSvgRenderCache` | SVG のキャッシュを抑える処理を Web 版へ組み込む |
+| `runtimeSource` | SB3 に含まれない拡張の JavaScript を、Packager にだけ渡す |
+| `rawWebConfig.packager.options.customCss` | Web 版へ CSS を加える |
+
 ## 置くもの、置かないもの
 
 - **置く**: できあがった SB3 から先の処理。Web 版の生成、公開ページ、過去の版の保存、公開物の記録と照合。
@@ -42,7 +84,7 @@ kamishibai-work-tools extensions --update
 
 ## 対応する Packager
 
-data URL の形は `@turbowarp/packager` 3.13.0 に合わせています。Packager を上げると、テストが包み方の一致を確かめます。
+`@turbowarp/packager` 3.13.0 だけに対応します。作品が `@turbowarp/packager` と `fflate` を導入し、このパッケージはそれを使います。data URL の形と描画の修正は、この版に合わせています。Packager を上げると、テストが包み方と修正箇所の一致を確かめます。
 
 ## 開発
 
